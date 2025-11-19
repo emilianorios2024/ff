@@ -33,8 +33,11 @@ grind_state_t grind(struct Parser* parser) {
             bool freed = false;
             while (itr != NULL) {
                 if (itr->index == parser->index) {
+                    if (prev) {
                     prev->next = itr->next;
-                    free_grind_elem(&itr);
+                     } else {
+                     allocs[hash(parser->index)] = itr->next;
+                    }
                     freed = true;
                     break;
                 }
